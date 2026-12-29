@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "7b25e298669aaea5fe766bcc8fb2f7850a15bfc8c3f2fa79760cb1416a3eccdd",
-      "source": {
-        "revision": "87de948b7658c814a90c9c96fb02425304293cf0",
-        "path": "README.md",
-        "sha256": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c",
-        "authors": [
-          "C. M. Hong"
-        ],
-        "locator": "Section 2, A countable alternative, p. 2",
-        "prior_credit": "C. M. Hong gives this example and its finite word argument in Section 2. The accompanying Lean archive checks the cardinality and related closure properties."
-      },
       "reading": {
         "en": {
           "statement": "Let $S=\\{x\\in\\mathbb Q^{\\mathbb N}:\\exists n\\in\\mathbb N,\\ \\forall i\\ge n,\\ x_i=1\\}$. Then $|S|=\\aleph_0$. For every $n\\in\\mathbb N$ and every $w\\in\\mathbb Q^n$ there is an $x\\in S$ with $x_i=w_i$ for all $i<n$. For any $x\\in S$, replacing its entry at any one index by any rational number gives another member of $S$. The constant sequence with value $2$ is absent from $S$.",
@@ -35,7 +23,43 @@
           "title": "最终恒等于一的有理数序列",
           "value": "这个具体的序列族容纳所有有限前缀和经过族中任一点的每条坐标线，却遗漏了一个明确的无限序列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty word occurs. Threshold zero permits the constant one sequence. A replacement at the threshold merely shifts the possible start of the constant tail.",
+        "correspondence": {
+          "conclusion": "S has countably infinite cardinality, all prefixes, the specified closure, and the constant two sequence is outside S.",
+          "correspondence": "Fin n encodes exactly the first n indices. An arbitrary word extends by a tail of ones. Varying the first entry alone supplies infinitely many witnesses, and a finite prefix specifies each member.",
+          "definitions": "The local set S requires all entries beyond a sequence-specific threshold, including that threshold, to equal one. The conditional expression changes precisely one entry.",
+          "hypotheses": "The prefix ranges over every finite length and every rational word. A replacement starts from a member of S and uses any index and any rational.",
+          "reviewer": "site-review-6iUX_4mNik01xl28bRLxZmXIjN-Dop3X6xdcojrYdj8",
+          "scope": "Section 2, A countable alternative, p. 2",
+          "source_statement": "Let $S=\\{x\\in\\mathbb Q^{\\mathbb N}:\\exists n\\in\\mathbb N,\\ \\forall i\\ge n,\\ x_i=1\\}$. Then $|S|=\\aleph_0$. For every $n\\in\\mathbb N$ and every $w\\in\\mathbb Q^n$ there is an $x\\in S$ with $x_i=w_i$ for all $i<n$. For any $x\\in S$, replacing its entry at any one index by any rational number gives another member of $S$. The constant sequence with value $2$ is absent from $S$."
+        },
+        "dependencies": "Uses the natural and rational types, finite words and cardinality in Mathlib. No assumption of closure under arbitrary infinite changes is made.",
+        "domains": "Sequences are rational-valued functions on the naturals. A word of length n is a function from Fin n to the rationals.",
+        "evidence": {
+          "audit_sha256": "57069e3e0d69f376a649f61d5455e66ea40fe8b0bc6ca899d1b2d998748f8687",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a049346ae5222d5402cf606309802d9450da2122707750c007754d9e0b3a5c34"
+        },
+        "nonvacuity": "The constant one sequence witnesses membership. The constant two sequence differs from one at every index.",
+        "preparer": "site-publication-87de948b7658c814a90c9c96fb02425304293cf0",
+        "reviewer": "site-review-6iUX_4mNik01xl28bRLxZmXIjN-Dop3X6xdcojrYdj8",
+        "source_sha256": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c",
+        "target_digest": "7b25e298669aaea5fe766bcc8fb2f7850a15bfc8c3f2fa79760cb1416a3eccdd"
+      },
+      "source": {
+        "authors": [
+          "C. M. Hong"
+        ],
+        "locator": "Section 2, A countable alternative, p. 2",
+        "path": "README.md",
+        "prior_credit": "C. M. Hong gives this example and its finite word argument in Section 2. The accompanying Lean archive checks the cardinality and related closure properties.",
+        "revision": "87de948b7658c814a90c9c96fb02425304293cf0",
+        "sha256": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c"
+      },
+      "state": "ready",
+      "target_digest": "7b25e298669aaea5fe766bcc8fb2f7850a15bfc8c3f2fa79760cb1416a3eccdd"
     }
   }
 }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for all sufficiently large",
+      "id": "tail",
+      "lean_fragment": "let S : Set (ℕ → ℚ) := {x | ∃ n : ℕ, ∀ i ≥ n, x i = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each member is specified by a finite word followed by ones.",
+      "id": "size",
+      "lean_fragment": "Cardinal.mk S = Cardinal.aleph0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every finite word occurs as a prefix",
+      "id": "prefix",
+      "lean_fragment": "∀ n : ℕ, ∀ w : Fin n → ℚ, ∃ x ∈ S, ∀ i : Fin n, x i.val = w i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "varying any one coordinate freely leaves the sequence",
+      "id": "line",
+      "lean_fragment": "∀ x ∈ S, ∀ j : ℕ, ∀ r : ℚ, (fun i => if i = j then r else x i) ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constant sequence $2$ is absent.",
+      "id": "absent",
+      "lean_fragment": "(fun _ : ℕ => (2 : ℚ)) ∉ S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-87de948b7658c814a90c9c96fb02425304293cf0",
+  "reading": {
+    "en": {
+      "contribution": "The explicit family has every finite prefix and every coordinate line through its members, yet omits a specific infinite sequence.",
+      "credit": "C. M. Hong gives this example and its finite word argument in Section 2. The accompanying Lean archive checks the cardinality and related closure properties.",
+      "motivation": "Can a countable family contain every finite prefix and permit arbitrary changes to a single coordinate?",
+      "statement": "Let $S=\\{x\\in\\mathbb Q^{\\mathbb N}:\\exists n\\in\\mathbb N,\\ \\forall i\\ge n,\\ x_i=1\\}$. Then $|S|=\\aleph_0$. For every $n\\in\\mathbb N$ and every $w\\in\\mathbb Q^n$ there is an $x\\in S$ with $x_i=w_i$ for all $i<n$. For any $x\\in S$, replacing its entry at any one index by any rational number gives another member of $S$. The constant sequence with value $2$ is absent from $S$.",
+      "title": "Rational sequences that eventually equal one"
+    },
+    "zh": {
+      "contribution": "这个具体的序列族容纳所有有限前缀和经过族中任一点的每条坐标线，却遗漏了一个明确的无限序列。",
+      "credit": "C. M. Hong 在第 2 节给出了该例和有限词论证。随文 Lean 附件核验了基数及相关闭包性质。",
+      "motivation": "一个可数族能否同时容纳所有有限前缀，并允许任意改动一个坐标？",
+      "statement": "令 $S=\\{x\\in\\mathbb Q^{\\mathbb N}:\\exists n\\in\\mathbb N,\\ \\forall i\\ge n,\\ x_i=1\\}$，则 $|S|=\\aleph_0$。对每个 $n\\in\\mathbb N$ 和每个 $w\\in\\mathbb Q^n$，存在 $x\\in S$，使得所有 $i<n$ 都满足 $x_i=w_i$。对任意 $x\\in S$，将任一位置的值替换为任意有理数，所得序列仍属于 $S$。恒等于 $2$ 的序列不属于 $S$。",
+      "title": "最终恒等于一的有理数序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261229-114203-74D3-RationalSequencesEventuallyEqualToOne",
+  "review_scope": {
+    "boundary_cases": "The empty word occurs. Threshold zero permits the constant one sequence. A replacement at the threshold merely shifts the possible start of the constant tail.",
+    "correspondence": {
+      "conclusion": "S has countably infinite cardinality, all prefixes, the specified closure, and the constant two sequence is outside S.",
+      "correspondence": "Fin n encodes exactly the first n indices. An arbitrary word extends by a tail of ones. Varying the first entry alone supplies infinitely many witnesses, and a finite prefix specifies each member.",
+      "definitions": "The local set S requires all entries beyond a sequence-specific threshold, including that threshold, to equal one. The conditional expression changes precisely one entry.",
+      "hypotheses": "The prefix ranges over every finite length and every rational word. A replacement starts from a member of S and uses any index and any rational.",
+      "reviewer": "site-review-6iUX_4mNik01xl28bRLxZmXIjN-Dop3X6xdcojrYdj8",
+      "scope": "Section 2, A countable alternative, p. 2",
+      "source_statement": "Let $S=\\{x\\in\\mathbb Q^{\\mathbb N}:\\exists n\\in\\mathbb N,\\ \\forall i\\ge n,\\ x_i=1\\}$. Then $|S|=\\aleph_0$. For every $n\\in\\mathbb N$ and every $w\\in\\mathbb Q^n$ there is an $x\\in S$ with $x_i=w_i$ for all $i<n$. For any $x\\in S$, replacing its entry at any one index by any rational number gives another member of $S$. The constant sequence with value $2$ is absent from $S$."
+    },
+    "dependencies": "Uses the natural and rational types, finite words and cardinality in Mathlib. No assumption of closure under arbitrary infinite changes is made.",
+    "domains": "Sequences are rational-valued functions on the naturals. A word of length n is a function from Fin n to the rationals.",
+    "nonvacuity": "The constant one sequence witnesses membership. The constant two sequence differs from one at every index.",
+    "preparer": "site-publication-87de948b7658c814a90c9c96fb02425304293cf0",
+    "reviewer": "site-review-6iUX_4mNik01xl28bRLxZmXIjN-Dop3X6xdcojrYdj8",
+    "source_sha256": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c",
+    "target_digest": "7b25e298669aaea5fe766bcc8fb2f7850a15bfc8c3f2fa79760cb1416a3eccdd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "C. M. Hong"
+    ],
+    "locator": "Section 2, A countable alternative, p. 2",
+    "path": "README.md",
+    "prior_credit": "C. M. Hong gives this example and its finite word argument in Section 2. The accompanying Lean archive checks the cardinality and related closure properties.",
+    "revision": "87de948b7658c814a90c9c96fb02425304293cf0",
+    "sha256": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c"
+  },
+  "source_digest": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c",
+  "sources": {
+    "README.md": {
+      "sha256": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet S : Set (ℕ → ℚ) := {x | ∃ n : ℕ, ∀ i ≥ n, x i = 1}; Cardinal.mk S = Cardinal.aleph0 ∧ (∀ n : ℕ, ∀ w : Fin n → ℚ, ∃ x ∈ S, ∀ i : Fin n, x i.val = w i) ∧ (∀ x ∈ S, ∀ j : ℕ, ∀ r : ℚ, (fun i => if i = j then r else x i) ∈ S) ∧ (fun _ : ℕ => (2 : ℚ)) ∉ S\n)\n",
+    "state": "preparing",
+    "target_digest": "7b25e298669aaea5fe766bcc8fb2f7850a15bfc8c3f2fa79760cb1416a3eccdd"
+  },
+  "target_id": "proposition"
+}

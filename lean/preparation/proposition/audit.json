@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cutoff zero includes the constant-one sequence and forces equality at every index.",
+      "clause": "tail",
+      "conclusion": "The set contains exactly the sequences described in the display under A countable alternative.",
+      "definitions": "The set comprehension is eventual equality to the rational number one on Nat.",
+      "dependencies": "The embedded thin theorem identifies this set with the finite-change closure of the constant-one singleton.",
+      "hypotheses": "The lower bound on the coordinate is inclusive, so equality is required at the chosen cutoff.",
+      "nonvacuity": "The constant-one sequence proves the set is inhabited before any cardinal lower bound is used.",
+      "quantifiers": "Each rational sequence in the set has its own natural-number cutoff with a universal tail.",
+      "scope_and_credit": "Hong specifies the particular rational value and the eventual condition in Section 2 on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty preceding word contributes the constant-one sequence and is counted alongside positive lengths.",
+      "clause": "size",
+      "conclusion": "The upper bound from finite words and lower bound from the coordinate line give equality with aleph zero.",
+      "definitions": "A point is described by a finite rational word followed by a tail of ones.",
+      "dependencies": "The archive proves sparse for the saturation of the singleton, and thin identifies that saturation with the target set.",
+      "hypotheses": "Finite words form a countable union and the rational value in coordinate zero can vary freely.",
+      "nonvacuity": "Sequences with arbitrary rational first entry and all remaining entries one give the infinite subfamily.",
+      "quantifiers": "The asserted cardinality concerns the entire set defined by the local constant-tail condition.",
+      "scope_and_credit": "The finite-word explanation on page 2 supports the countability bound and the coordinate-line clause supports infinitude.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the prefix is empty and the constant-one sequence supplies a witness.",
+      "clause": "prefix",
+      "conclusion": "The selected sequence has the prescribed word as its prefix and lies in the constant-tail family.",
+      "definitions": "A prefix word is a function on Fin n. The equality compares its natural-number indices with those of the sequence.",
+      "dependencies": "Directly extend the finite word by ones using a test of whether the coordinate lies below the chosen length.",
+      "hypotheses": "Only indices below n are prescribed. The unspecified indices can all be assigned the value one.",
+      "nonvacuity": "At length one the first coordinate can be any rational, followed by ones thereafter.",
+      "quantifiers": "For every prefix length and every word of that length a member of the set realizes that word.",
+      "scope_and_credit": "Section 2 explicitly says every finite word occurs as a prefix of the example family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cutoff at the maximum of the old cutoff and the changed index plus one handles a change anywhere.",
+      "clause": "line",
+      "conclusion": "The changed sequence satisfies the same eventual-one condition with a possibly later cutoff.",
+      "definitions": "The piecewise function changes precisely the designated coordinate and preserves the other entries.",
+      "dependencies": "Any index above the new cutoff differs from the changed index and lies within the original constant tail.",
+      "hypotheses": "Membership of the original sequence supplies some cutoff after which every entry is one.",
+      "nonvacuity": "Replacing the zeroth entry of the constant-one sequence by two gives an instance inside the family.",
+      "quantifiers": "For every member, every natural coordinate, and every rational replacement, the changed sequence remains a member.",
+      "scope_and_credit": "Hong gives invariance under freely varying any coordinate in the same paragraph on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The contradiction occurs at the proposed cutoff itself, including when that cutoff is zero.",
+      "clause": "absent",
+      "conclusion": "Since the value at the proposed cutoff is already two, the constant-two sequence is outside the set.",
+      "definitions": "The function takes the rational value two at all natural-number indices.",
+      "dependencies": "The exclusion follows directly from the set definition and distinctness of the rational values.",
+      "hypotheses": "Membership would require all coordinates at or beyond a natural cutoff to have value one.",
+      "nonvacuity": "The excluded function is an actual rational sequence, while the constant-one sequence is a member.",
+      "quantifiers": "The conclusion singles out one constant sequence and excludes it from the whole family.",
+      "scope_and_credit": "The final sentence of the example on page 2 explicitly names the absent constant-two sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a049346ae5222d5402cf606309802d9450da2122707750c007754d9e0b3a5c34",
+  "repository": "lean4human/L4H-20261229-114203-74D3-RationalSequencesEventuallyEqualToOne",
+  "reviewer_operation": "site-review-6iUX_4mNik01xl28bRLxZmXIjN-Dop3X6xdcojrYdj8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The single set in the Lean file is the eventual-one example on page 2. The audit covers its complete cardinality claim, its extension of every prefix, closure under one rational edit and exclusion of the constant two sequence.",
+  "source_digest": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c",
+  "target_id": "proposition"
+}
