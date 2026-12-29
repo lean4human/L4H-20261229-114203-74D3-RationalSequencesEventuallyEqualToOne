@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261229-114203-74D3-RationalSequencesEventuallyEqualToOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "7b25e298669aaea5fe766bcc8fb2f7850a15bfc8c3f2fa79760cb1416a3eccdd",
+      "source": {
+        "revision": "87de948b7658c814a90c9c96fb02425304293cf0",
+        "path": "README.md",
+        "sha256": "6feaf733449620a4ec8a19c46de41692cecf250abcdb5d27e3c3611b4dd1ac3c",
+        "authors": [
+          "C. M. Hong"
+        ],
+        "locator": "Section 2, A countable alternative, p. 2",
+        "prior_credit": "C. M. Hong gives this example and its finite word argument in Section 2. The accompanying Lean archive checks the cardinality and related closure properties."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $S=\\{x\\in\\mathbb Q^{\\mathbb N}:\\exists n\\in\\mathbb N,\\ \\forall i\\ge n,\\ x_i=1\\}$. Then $|S|=\\aleph_0$. For every $n\\in\\mathbb N$ and every $w\\in\\mathbb Q^n$ there is an $x\\in S$ with $x_i=w_i$ for all $i<n$. For any $x\\in S$, replacing its entry at any one index by any rational number gives another member of $S$. The constant sequence with value $2$ is absent from $S$.",
+          "title": "Rational sequences that eventually equal one",
+          "value": "The explicit family has every finite prefix and every coordinate line through its members, yet omits a specific infinite sequence."
+        },
+        "zh": {
+          "statement": "令 $S=\\{x\\in\\mathbb Q^{\\mathbb N}:\\exists n\\in\\mathbb N,\\ \\forall i\\ge n,\\ x_i=1\\}$，则 $|S|=\\aleph_0$。对每个 $n\\in\\mathbb N$ 和每个 $w\\in\\mathbb Q^n$，存在 $x\\in S$，使得所有 $i<n$ 都满足 $x_i=w_i$。对任意 $x\\in S$，将任一位置的值替换为任意有理数，所得序列仍属于 $S$。恒等于 $2$ 的序列不属于 $S$。",
+          "title": "最终恒等于一的有理数序列",
+          "value": "这个具体的序列族容纳所有有限前缀和经过族中任一点的每条坐标线，却遗漏了一个明确的无限序列。"
+        }
+      }
+    }
+  }
 }
